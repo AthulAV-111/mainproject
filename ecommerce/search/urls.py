@@ -16,7 +16,14 @@ Including another URLconf
 """
 from django.contrib import admin
 from django.urls import path,include
+from search import views
+
+
+
+app_name="search"
 
 urlpatterns = [
+
+    path('',views.SearchView.as_view(),name="search")
 
 ]

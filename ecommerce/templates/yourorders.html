@@ -1,0 +1,82 @@
+{% extends 'base.html' %}
+
+{% load crispy_forms_tags %}
+
+{% block content %}
+
+
+    <!-- Start All Title Box -->
+    <div class="all-title-box">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-12">
+                    <h2>Your Orders</h2>
+                    <ul class="breadcrumb">
+                        <li class="breadcrumb-item"><a href="#">Home</a></li>
+                        <li class="breadcrumb-item active">ABOUT US</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+<h2>Your orders</h2>
+    <!-- End All Title Box -->
+<div class="container w-50 p-5 mt-5">
+    {% for i in orders %}
+    <div class="container border border-2 shadows mt-5">
+        <h5>Order no:{{i.order_id}}</h5>
+    <h5>Ordered on:{{i.ordered_date}}</h5>
+    <h5>Total Amount:{{i.amount}}</h5>
+    <h5>Status:{{i.delivery_status}}</h5>
+     {% for j in i.products.all %}
+
+           <div class="card mb-3" style="max-width: 540px;">
+  <div class="row g-0">
+    <div class="col-md-4">
+      <img src="{{j.product.image.url}}" class="img-fluid rounded-start" alt="...">
+    </div>
+    <div class="col-md-8">
+      <div class="card-body">
+        <h5 class="card-title">Product Name:{{j.product.name}}</h5>
+        <p class="card-text">Price:{{j.product.price}}</p>
+          <p class="card-text">Quantity:{{j.quantity}}</p>
+        <p class="card-text"><small class="text-muted">Last updated 3 mins ago</small></p>
+      </div>
+    </div>
+  </div>
+</div>
+
+        {% endfor %}
+
+
+    <hr>
+        </div>
+    {% endfor %}
+
+</div>
+
+
+
+{% endblock %}
+
+
+
+
+
+
+<!--<div class="container w-50 p-5 border border-2 shadow mt-5">-->
+<!--    {% for i in orders %}-->
+<!--        {{i.order_id}}<br>-->
+<!--        {{i.ordered_date}}<br>-->
+<!--        {{i.amount}}<br>-->
+<!--        {{i.payment_method}}<br>-->
+<!--        {% for j in i.products.all %}-->
+<!--            {{j}}<br>-->
+<!--            {{j.price}}<br>-->
+<!--            {{j.quantity}}<br>-->
+<!--        {% endfor %}-->
+
+<!--    <hr>-->
+<!--    {% endfor %}-->
+<!--</div>-->

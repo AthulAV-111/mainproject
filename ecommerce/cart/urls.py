@@ -17,6 +17,26 @@ Including another URLconf
 from django.contrib import admin
 from django.urls import path,include
 
+from . import views
+from .views import Payement_success
+
+app_name="cart"
+
 urlpatterns = [
 
+    path('addtocart/<int:i>',views.AddtoCart.as_view(),name="addtocart"),
+    path('cartview',views.Cartview.as_view(),name="cartview"),
+
+    path('minuscart/<int:i>',views.Minuscart.as_view(),name="minuscart"),
+    path('deletecart/<int:i>',views.Deletecart.as_view(),name="deletecart"),
+
+    path('checkout',views.Checkout.as_view(),name="checkout"),
+
+    path('payment_success/<i>',Payement_success.as_view(),name="payment_success"),
+
+    path('yourorders', views.YourOrders.as_view(), name="yourorders"),
+
+
 ]
+
+
